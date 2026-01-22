@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест стилей достижений</title>
+    <style>
+        :root {
+            --primary-color: #4299e1;
+            --secondary-color: #3182ce;
+            --background-color: #f7fafc;
+            --text-color: #2d3748;
+            --text-secondary: #718096;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-color: rgba(0,0,0,0.1);
+            --accent-color: #48bb78;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #63b3ed;
+            --secondary-color: #4299e1;
+            --background-color: #1a202c;
+            --text-color: #e2e8f0;
+            --text-secondary: #a0aec0;
+            --card-bg: #2d3748;
+            --border-color: #4a5568;
+            --shadow-color: rgba(0,0,0,0.3);
+            --accent-color: #68d391;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+
+        .achievements-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+            border-color: var(--primary-color);
+        }
+
+        .achievement-card.completed {
+            border-color: var(--accent-color);
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.05), rgba(72, 187, 120, 0.01));
+            box-shadow: 0 0 15px rgba(72, 187, 120, 0.3);
+            border-width: 3px;
+        }
+
+        .achievement-card.locked {
+            opacity: 0.6;
+            border-style: dashed;
+            border-color: var(--text-secondary);
+            background: var(--border-color);
+            border-width: 3px;
+            position: relative;
+        }
+
+        .achievement-card.locked::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 3px dashed var(--text-secondary);
+            border-radius: 12px;
+            pointer-events: none;
+            animation: lockedPulse 2s infinite;
+        }
+
+        @keyframes lockedPulse {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        .achievement-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .achievement-info {
+            text-align: center;
+        }
+
+        .achievement-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+
+        .achievement-description {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .achievement-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+
+        .achievement-status.completed {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 2px 8px rgba(72, 187, 120, 0.3);
+        }
+
+        .achievement-status.locked {
+            background: var(--text-secondary);
+            color: var(--card-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 10px 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .test-section {
+            margin-bottom: 40px;
+        }
+
+        .test-section h2 {
+            margin-bottom: 15px;
+            color: var(--text-color);
+            font-size: 1.3em;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Тест стилей достижений</h1>
+
+        <button class="theme-toggle" onclick="toggleTheme()">🌙 Переключить тему</button>
+
+        <div class="test-section">
+            <h2>Заблокированные достижения (пульсирующая пунктирная обводка)</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">🔒</div>
+                    <div class="achievement-info">
+                        <h3 class="achievement-name">Заблокированное достижение</h3>
+                        <p class="achievement-description">Это достижение еще не разблокировано</p>
+                    </div>
+                    <div class="achievement-status locked">🔒</div>
+                </div>
+
+                <div class="achievement-card locked">
+                    <div class="achievement-icon">🎯</div>
+                    <div class="achievement-info">
+                        <h3 class="achievement-name">Еще одно заблокированное достижение</h3>
+                        <p class="achievement-description">Нужно выполнить определенные условия</p>
+                    </div>
+                    <div class="achievement-status locked">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Разблокированные достижения (зеленая подсветка)</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card completed">
+                    <div class="achievement-icon">🏆</div>
+                    <div class="achievement-info">
+                        <h3 class="achievement-name">Разблокированное достижение</h3>
+                        <p class="achievement-description">Это достижение успешно разблокировано!</p>
+                    </div>
+                    <div class="achievement-status completed">✅</div>
+                </div>
+
+                <div class="achievement-card completed">
+                    <div class="achievement-icon">⚡</div>
+                    <div class="achievement-info">
+                        <h3 class="achievement-name">Еще одно разблокированное достижение</h3>
+                        <p class="achievement-description">Отличная работа!</p>
+                    </div>
+                    <div class="achievement-status completed">✅</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Обычные достижения (без специальных стилей)</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">📁</div>
+                    <div class="achievement-info">
+                        <h3 class="achievement-name">Обычное достижение</h3>
+                        <p class="achievement-description">Стандартный стиль</p>
+                    </div>
+                    <div class="achievement-status">🟡</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.setAttribute('data-theme', newTheme);
+            document.querySelector('.theme-toggle').textContent = newTheme === 'dark' ? '☀️ Переключить тему' : '🌙 Переключить тему';
+        }
+
+        // Инициализация темы
+        document.addEventListener('DOMContentLoaded', function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialTheme = prefersDark ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', initialTheme);
+            document.querySelector('.theme-toggle').textContent = initialTheme === 'dark' ? '☀️ Переключить тему' : '🌙 Переключить тему';
+        });
+    </script>
+</body>
+</html>

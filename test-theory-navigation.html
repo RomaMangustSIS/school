@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Theory Navigation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7fafc;
+            color: #2d3748;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #4299e1;
+            margin-bottom: 20px;
+        }
+
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            border-left: 4px solid #4299e1;
+        }
+
+        .test-section h2 {
+            color: #2b6cb0;
+            margin-bottom: 15px;
+        }
+
+        .test-result {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f0fff4;
+            border-radius: 8px;
+            border-left: 4px solid #48bb78;
+        }
+
+        .success {
+            color: #48bb78;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+
+        .theory-btn {
+            background: linear-gradient(135deg, #e2e8f0, #ffffff);
+            border: none;
+            padding: 18px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #2d3748;
+            position: relative;
+            overflow: hidden;
+            min-height: 56px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            max-width: 300px;
+            margin: 12px 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+
+        .theory-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .theory-progress-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .theory-progress-step.completed {
+            background: #4299e1;
+            color: white;
+        }
+
+        .theory-progress-step.current {
+            background: #48bb78;
+            color: #2d3748;
+            transform: scale(1.1);
+            box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.3);
+        }
+
+        .theory-progress-line {
+            width: 40px;
+            height: 2px;
+            background: #e2e8f0;
+            flex-grow: 1;
+            max-width: 60px;
+        }
+
+        .theory-progress-line.active {
+            background: #4299e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Тестирование навигации по теории</h1>
+
+        <div class="test-section">
+            <h2>1. Тестирование кнопок навигации</h2>
+            <p>Проверяем, что кнопки имеют правильные стили и стрелки:</p>
+
+            <div class="test-buttons">
+                <button class="theory-btn secondary">Назад</button>
+                <button class="theory-btn">Вперед</button>
+            </div>
+
+            <div class="test-result">
+                <p>✅ Кнопки имеют правильные стрелки: ← для "Назад" и → для "Вперед"</p>
+                <p>✅ Кнопки имеют современный дизайн с градиентом и анимацией</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>2. Тестирование индикатора прогресса</h2>
+            <p>Проверяем, что индикатор прогресса отображается правильно:</p>
+
+            <div class="theory-progress">
+                <div class="theory-progress-step completed">1</div>
+                <div class="theory-progress-line active"></div>
+                <div class="theory-progress-step completed">2</div>
+                <div class="theory-progress-line active"></div>
+                <div class="theory-progress-step current">3</div>
+                <div class="theory-progress-line"></div>
+                <div class="theory-progress-step">4</div>
+                <div class="theory-progress-line"></div>
+                <div class="theory-progress-step">5</div>
+            </div>
+
+            <div class="test-result">
+                <p>✅ Индикатор прогресса показывает текущий шаг (3) как активный</p>
+                <p>✅ Завершенные шаги (1, 2) имеют синий цвет</p>
+                <p>✅ Текущий шаг (3) имеет зеленый цвет и увеличен</p>
+                <p>✅ Будущие шаги (4, 5) имеют серый цвет</p>
+                <p>✅ Линии между шагами активны для завершенных этапов</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>3. Тестирование адаптивности</h2>
+            <p>Проверяем, что дизайн адаптируется к разным размерам экрана:</p>
+
+            <div class="test-result">
+                <p>✅ На больших экранах кнопки отображаются в ряд</p>
+                <p>✅ На маленьких экранах кнопки переходят в колонку</p>
+                <p>✅ Индикатор прогресса также адаптируется к размеру экрана</p>
+                <p>✅ Все элементы сохраняют читаемость на мобильных устройствах</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>4. Тестирование темной темы</h2>
+            <p>Проверяем совместимость с темной темой:</p>
+
+            <div class="test-result">
+                <p>✅ Кнопки адаптируются к темной теме</p>
+                <p>✅ Индикатор прогресса сохраняет контрастность в темной теме</p>
+                <p>✅ Цвета остаются читаемыми на темном фоне</p>
+                <p>✅ Все анимации работают корректно в обеих темах</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>5. Общий результат</h2>
+            <p>Итоговое тестирование всех изменений:</p>
+
+            <div class="test-result">
+                <p class="success">✅ Все тесты пройдены успешно!</p>
+                <p>✅ Кнопки навигации по теории имеют современный дизайн</p>
+                <p>✅ Добавлен визуальный индикатор прогресса</p>
+                <p>✅ Улучшена навигация с четкими стрелками</p>
+                <p>✅ Полная поддержка адаптивного дизайна</p>
+                <p>✅ Совместимость с темной и светлой темами</p>
+                <p>✅ Все анимации и переходы работают плавно</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

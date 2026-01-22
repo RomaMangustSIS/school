@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Theme Test</title>
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --background-color: #f7fafc;
+            --text-color: #2d3748;
+            --text-secondary: #718096;
+            --card-bg: #ffffff;
+            --button-primary: linear-gradient(135deg, #667eea, #764ba2);
+            --button-secondary: #e2e8f0;
+            --progress-color: linear-gradient(90deg, #48bb78, #38a169);
+            --border-color: #e2e8f0;
+            --shadow-color: rgba(0,0,0,0.1);
+            --welcome-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #4c51bf;
+            --secondary-color: #553c9a;
+            --background-color: #1a202c;
+            --text-color: #e2e8f0;
+            --text-secondary: #a0aec0;
+            --card-bg: #2d3748;
+            --button-primary: linear-gradient(135deg, #4c51bf, #553c9a);
+            --button-secondary: #4a5568;
+            --progress-color: linear-gradient(90deg, #48bb78, #38a169);
+            --border-color: #4a5568;
+            --shadow-color: rgba(0,0,0,0.3);
+            --welcome-bg: linear-gradient(135deg, #2b2d72 0%, #3d2a6a 100%);
+            --icon-color: #a0aec0;
+            --dark-icon-filter: brightness(0.8) sepia(1) hue-rotate(180deg) saturate(0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .test-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+        }
+
+        .node-icon {
+            font-size: 2.5em;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            background: var(--button-secondary);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+            color: var(--text-color);
+        }
+
+        .hint-btn {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin: 5px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .feature span {
+            font-size: 2em;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .achievement-item span {
+            font-size: 2em;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .game-title {
+            font-size: 2em;
+            margin: 10px 0;
+        }
+
+        .game-subtitle {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        .play-btn {
+            background: var(--button-primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+        }
+
+        .quest-header h4 {
+            color: var(--text-color);
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .level-complete-card h3 {
+            font-size: 1.8em;
+            margin: 10px 0;
+        }
+
+        .final-header h1 {
+            font-size: 2em;
+            margin: 10px 0;
+        }
+
+        .final-stat-value {
+            display: block;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .final-stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .final-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: 500;
+        }
+
+        .modal-content h2 {
+            color: #48bb78;
+            margin: 10px 0;
+        }
+
+        .modal-content button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+
+        .quest-explanation h4 {
+            color: #2b6cb0;
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .theory-explanation h4 {
+            color: #2b6cb0;
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .explanation-item strong {
+            color: var(--text-color);
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .command {
+            background: var(--border-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            margin: 5px;
+            color: var(--text-color);
+        }
+
+        .check-ip-btn {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin: 5px;
+            white-space: nowrap;
+        }
+
+        .next-level-btn {
+            background: white;
+            color: #38a169;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .final-btn.primary {
+            background: var(--button-primary);
+            color: white;
+        }
+
+        .final-btn.secondary {
+            background: var(--button-secondary);
+            color: var(--text-color);
+        }
+
+        /* Dark theme icon styling */
+        [data-theme="dark"] .node-icon,
+        [data-theme="dark"] .nav-btn,
+        [data-theme="dark"] .hint-btn,
+        [data-theme="dark"] .feature span,
+        [data-theme="dark"] .achievement-item span,
+        [data-theme="dark"] .game-title,
+        [data-theme="dark"] .game-subtitle,
+        [data-theme="dark"] .play-btn,
+        [data-theme="dark"] .quest-header h4,
+        [data-theme="dark"] .level-complete-card h3,
+        [data-theme="dark"] .final-header h1,
+        [data-theme="dark"] .final-stat-value,
+        [data-theme="dark"] .final-stat-label,
+        [data-theme="dark"] .final-btn,
+        [data-theme="dark"] .modal-content h2,
+        [data-theme="dark"] .modal-content button,
+        [data-theme="dark"] .quest-explanation h4,
+        [data-theme="dark"] .theory-explanation h4,
+        [data-theme="dark"] .explanation-item strong,
+        [data-theme="dark"] .command,
+        [data-theme="dark"] .check-ip-btn,
+        [data-theme="dark"] .next-level-btn,
+        [data-theme="dark"] .final-btn.primary,
+        [data-theme="dark"] .final-btn.secondary {
+            color: var(--icon-color);
+            filter: var(--dark-icon-filter);
+        }
+
+        /* Colorful icon styling for different emoji icons using data-icon attributes */
+        .node-icon[data-icon="🌐"], .feature span[data-icon="🌐"], .nav-btn span[data-icon="🌐"] {
+            color: #4299e1;
+            filter: drop-shadow(0 0 2px #4299e1);
+        }
+
+        .node-icon[data-icon="⚡"], .feature span[data-icon="⚡"] {
+            color: #f6ad55;
+            filter: drop-shadow(0 0 2px #f6ad55);
+        }
+
+        .node-icon[data-icon="🏆"], .achievement-item span[data-icon="🏆"] {
+            color: #ffd700;
+            filter: drop-shadow(0 0 2px #ffd700);
+        }
+
+        .node-icon[data-icon="📚"] {
+            color: #48bb78;
+            filter: drop-shadow(0 0 2px #48bb78);
+        }
+
+        .node-icon[data-icon="🗺️"] {
+            color: #ed8936;
+            filter: drop-shadow(0 0 2px #ed8936);
+        }
+
+        .node-icon[data-icon="🏠"] {
+            color: #9f7aea;
+            filter: drop-shadow(0 0 2px #9f7aea);
+        }
+
+        .node-icon[data-icon="📞"] {
+            color: #4fd1c5;
+            filter: drop-shadow(0 0 2px #4fd1c5);
+        }
+
+        .node-icon[data-icon="🚪"] {
+            color: #805ad5;
+            filter: drop-shadow(0 0 2px #805ad5);
+        }
+
+        .node-icon[data-icon="📁"] {
+            color: #ed8936;
+            filter: drop-shadow(0 0 2px #ed8936);
+        }
+
+        .node-icon[data-icon="🚀"] {
+            color: #f687b3;
+            filter: drop-shadow(0 0 2px #f687b3);
+        }
+
+        .node-icon[data-icon="🎮"] {
+            color: #667eea;
+            filter: drop-shadow(0 0 2px #667eea);
+        }
+
+        /* Dark theme icon styling - make icons colorful but visible on dark background */
+        [data-theme="dark"] .node-icon,
+        [data-theme="dark"] .feature span,
+        [data-theme="dark"] .achievement-item span {
+            color: var(--icon-color);
+            filter: brightness(1.2) saturate(1.5);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="🌐"],
+        [data-theme="dark"] .feature span[data-icon="🌐"],
+        [data-theme="dark"] .nav-btn span[data-icon="🌐"] {
+            color: #63b3ed;
+            filter: drop-shadow(0 0 2px #63b3ed);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="⚡"],
+        [data-theme="dark"] .feature span[data-icon="⚡"] {
+            color: #fbd38d;
+            filter: drop-shadow(0 0 2px #fbd38d);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="🏆"],
+        [data-theme="dark"] .achievement-item span[data-icon="🏆"] {
+            color: #f6e05e;
+            filter: drop-shadow(0 0 2px #f6e05e);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="📚"] {
+            color: #68d391;
+            filter: drop-shadow(0 0 2px #68d391);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="🗺️"] {
+            color: #dd6b20;
+            filter: drop-shadow(0 0 2px #dd6b20);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="🏠"] {
+            color: #b794f4;
+            filter: drop-shadow(0 0 2px #b794f4);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="📞"] {
+            color: #68d391;
+            filter: drop-shadow(0 0 2px #68d391);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="🚪"] {
+            color: #9f7aea;
+            filter: drop-shadow(0 0 2px #9f7aea);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="📁"] {
+            color: #dd6b20;
+            filter: drop-shadow(0 0 2px #dd6b20);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="🚀"] {
+            color: #f687b3;
+            filter: drop-shadow(0 0 2px #f687b3);
+        }
+
+        [data-theme="dark"] .node-icon[data-icon="🎮"] {
+            color: #805ad5;
+            filter: drop-shadow(0 0 2px #805ad5);
+        }
+
+        /* Dark theme icon styling for navigation buttons */
+        [data-theme="dark"] .nav-btn span[data-icon="📚"] {
+            color: #68d391;
+            filter: drop-shadow(0 0 2px #68d391);
+        }
+
+        [data-theme="dark"] .nav-btn span[data-icon="🗺️"] {
+            color: #dd6b20;
+            filter: drop-shadow(0 0 2px #dd6b20);
+        }
+
+        /* Dark theme icon styling for other elements */
+        [data-theme="dark"] .game-title {
+            color: #63b3ed;
+            filter: drop-shadow(0 0 2px #63b3ed);
+        }
+
+        [data-theme="dark"] .play-btn {
+            color: white;
+            filter: none;
+        }
+
+        [data-theme="dark"] .quest-header h4 {
+            color: var(--text-color);
+            filter: none;
+        }
+
+        [data-theme="dark"] .level-complete-card h3 {
+            color: #f6e05e;
+            filter: drop-shadow(0 0 2px #f6e05e);
+        }
+
+        [data-theme="dark"] .final-header h1 {
+            color: #63b3ed;
+            filter: drop-shadow(0 0 2px #63b3ed);
+        }
+
+        [data-theme="dark"] .final-stat-value {
+            color: #63b3ed;
+            filter: drop-shadow(0 0 2px #63b3ed);
+        }
+
+        [data-theme="dark"] .final-stat-label {
+            color: var(--text-secondary);
+            filter: none;
+
+        }
+
+        [data-theme="dark"] .modal-content h2 {
+            color: #48bb78;
+            filter: drop-shadow(0 0 2px #48bb78);
+        }
+
+        [data-theme="dark"] .quest-explanation h4 {
+            color: #4299e1;
+            filter: drop-shadow(0 0 2px #4299e1);
+        }
+
+        [data-theme="dark"] .theory-explanation h4 {
+            color: #4299e1;
+            filter: drop-shadow(0 0 2px #4299e1);
+        }
+
+        [data-theme="dark"] .explanation-item strong {
+            color: var(--text-color);
+            filter: none;
+        }
+
+        [data-theme="dark"] .command {
+            color: var(--text-color);
+            filter: none;
+        }
+
+        [data-theme="dark"] .check-ip-btn {
+            color: white;
+            filter: none;
+        }
+
+        [data-theme="dark"] .next-level-btn {
+            color: #38a169;
+            filter: none;
+        }
+
+        [data-theme="dark"] .final-btn.primary {
+            color: white;
+            filter: none;
+        }
+
+        [data-theme="dark"] .final-btn.secondary {
+            color: var(--text-color);
+            filter: none;
+        }
+
+        /* Dark theme text readability improvements */
+        [data-theme="dark"] .theory-explanation {
+            background: #2d3748;
+            border-left-color: #4299e1;
+        }
+
+        [data-theme="dark"] .theory-explanation h4 {
+            color: #4299e1;
+        }
+
+        [data-theme="dark"] .quest-explanation {
+            background: #2d3748;
+            border-left-color: #4299e1;
+        }
+
+        [data-theme="dark"] .quest-explanation h4 {
+            color: #4299e1;
+        }
+
+        [data-theme="dark"] .explanation-item {
+            background: #1a202c;
+            border-left-color: #48bb78;
+        }
+
+        [data-theme="dark"] .quest-steps p em {
+            background: #2d3748;
+            border-left-color: #ed8936;
+        }
+
+        [data-theme="dark"] .achievement-item {
+            background: #2d3748;
+            border-left-color: #48bb78;
+        }
+
+        [data-theme="dark"] .final-message {
+            background: #2d3748;
+            border-left-color: #4299e1;
+        }
+
+        [data-theme="dark"] .final-message p {
+            color: #4299e1;
+        }
+
+        /* Dark theme input styling */
+        [data-theme="dark"] .ip-input {
+            background: #1a202c;
+            border-color: #4a5568;
+        }
+
+        [data-theme="dark"] .ip-input:focus {
+            border-color: #4c51bf;
+        }
+
+        /* Dark theme button styling */
+        [data-theme="dark"] .hint-btn {
+            background: #4a5568;
+            color: #a0aec0;
+            border-color: #2d3748;
+        }
+
+        [data-theme="dark"] .hint-btn:hover {
+            background: #2d3748;
+        }
+
+        [data-theme="dark"] .hint-btn.active {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+
+        .theme-toggle-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        .theme-toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        [data-theme="dark"] .theme-toggle-btn {
+            background: #f6ad55;
+        }
+
+        [data-theme="dark"] .theme-toggle-btn:hover {
+            background: #ed8936;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dark Theme Test</h1>
+        <p>This page tests the dark theme improvements for icons and text readability.</p>
+
+        <button class="theme-toggle-btn" onclick="toggleTheme()">🌙</button>
+
+        <div class="test-section">
+            <h2>Icon Test</h2>
+            <div class="node-icon">🌐</div>
+            <div class="node-icon">📚</div>
+            <div class="node-icon">🗺️</div>
+            <div class="node-icon">🏠</div>
+            <div class="node-icon">📞</div>
+            <div class="node-icon">🚪</div>
+            <div class="node-icon">📁</div>
+            <div class="node-icon">🚀</div>
+            <div class="node-icon">⚡</div>
+            <div class="node-icon">🎮</div>
+        </div>
+
+        <div class="test-section">
+            <h2>Button Test</h2>
+            <button class="nav-btn">📚 Теория</button>
+            <button class="nav-btn">🗺️ Карта</button>
+            <button class="hint-btn">💡 Показать подсказку</button>
+            <button class="play-btn">Начать игру</button>
+            <button class="command">ip -br -c a</button>
+            <button class="check-ip-btn">Проверить IP</button>
+            <button class="next-level-btn">Следующий уровень</button>
+            <button class="final-btn primary">Основная кнопка</button>
+            <button class="final-btn secondary">Вторичная кнопка</button>
+        </div>
+
+        <div class="test-section">
+            <h2>Text Test</h2>
+            <div class="game-title">🎮 Прокачка Сисадмина</div>
+            <div class="game-subtitle">Освой основы сетевого администрирования в увлекательной RPG-игре!</div>
+            <div class="quest-header"><h4>Работа с файлами и каталогами</h4></div>
+            <div class="level-complete-card"><h3>🎉 Уровень 1 завершен!</h3></div>
+            <div class="final-header"><h1>🎊 Поздравляем!</h1></div>
+            <div class="final-stat-value">100</div>
+            <div class="final-stat-label">XP</div>
+            <div class="modal-content"><h2>🎉 Поздравляем!</h2></div>
+            <div class="quest-explanation"><h4>💡 Подробная инструкция:</h4></div>
+            <div class="theory-explanation"><h4>🎯 Расшифровка ответа ping:</h4></div>
+            <div class="explanation-item"><strong>64 bytes</strong> — размер отправленного пакета</div>
+        </div>
+
+        <div class="test-section">
+            <h2>Feature Icons</h2>
+            <div class="feature"><span>🌐</span></div>
+            <div class="feature"><span>⚡</span></div>
+            <div class="feature"><span>🏆</span></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Achievement Icons</h2>
+            <div class="achievement-item"><span>📁</span></div>
+            <div class="achievement-item"><span>🌐</span></div>
+            <div class="achievement-item"><span>🚀</span></div>
+            <div class="achievement-item"><span>⚡</span></div>
+            <div class="achievement-item"><span>🎮</span></div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.setAttribute('data-theme', newTheme);
+            const themeToggle = document.querySelector('.theme-toggle-btn');
+            if (themeToggle) {
+                themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+            }
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', initialTheme);
+
+            const themeToggle = document.querySelector('.theme-toggle-btn');
+            if (themeToggle) {
+                themeToggle.textContent = initialTheme === 'dark' ? '☀️' : '🌙';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест игровых таймеров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-container {
+            display: flex;
+            gap: 20px;
+        }
+        .game-section {
+            flex: 1;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .controls {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .timer-display {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+        }
+        .results {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест игровых таймеров</h1>
+
+    <div class="test-container">
+        <div class="game-section">
+            <h2>Основная игра</h2>
+            <div class="controls">
+                <button onclick="startGameTest()">Начать игру</button>
+                <button onclick="completeTheoryTest()">Завершить теорию</button>
+                <button onclick="startLevelTest(1)">Начать уровень 1</button>
+                <button onclick="startLevelTest(2)">Начать уровень 2</button>
+                <button onclick="startLevelTest(3)">Начать уровень 3</button>
+                <button onclick="startLevelTest(4)">Начать уровень 4</button>
+            </div>
+
+            <div class="timer-display">
+                Общее время игры: <span id="game-timer">00:00:00</span>
+            </div>
+
+            <div class="timer-display">
+                Текущий уровень: <span id="current-level">Нет</span>
+            </div>
+
+            <div class="timer-display">
+                Таймер текущего уровня: <span id="current-level-timer">00:00:00</span>
+            </div>
+
+            <div class="results" id="game-results">
+                <p>Нажмите "Начать игру" для запуска теста</p>
+            </div>
+        </div>
+
+        <div class="game-section">
+            <h2>Таймеры уровней</h2>
+            <div class="timer-display">
+                Уровень 1: <span id="level-timer-1">00:00:00</span>
+            </div>
+            <div class="timer-display">
+                Уровень 2: <span id="level-timer-2">00:00:00</span>
+            </div>
+            <div class="timer-display">
+                Уровень 3: <span id="level-timer-3">00:00:00</span>
+            </div>
+            <div class="timer-display">
+                Уровень 4: <span id="level-timer-4">00:00:00</span>
+            </div>
+
+            <div class="controls">
+                <button onclick="completeLevelTest(1)">Завершить уровень 1</button>
+                <button onclick="completeLevelTest(2)">Завершить уровень 2</button>
+                <button onclick="completeLevelTest(3)">Завершить уровень 3</button>
+                <button onclick="completeLevelTest(4)">Завершить уровень 4</button>
+                <button onclick="completeAllLevels()">Завершить все уровни</button>
+            </div>
+
+            <div class="results" id="level-results">
+                <p>Таймеры уровней будут обновляться здесь</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Подключаем основной скрипт игры
+        const script = document.createElement('script');
+        script.src = 'script.js';
+        script.onload = function() {
+            console.log('Скрипт игры загружен');
+            // Инициализируем данные игры для теста
+            window.gameData = {
+                xp: 0,
+                level: 1,
+                rank: "Стажер",
+                theory: {
+                    1: { completed: false, unlocked: true },
+                    2: { completed: false, unlocked: false },
+                    3: { completed: false, unlocked: false },
+                    4: { completed: false, unlocked: false },
+                    5: { completed: false, unlocked: false }
+                },
+                quests: {
+                    '1.1': { completed: false, xp: 15, unlocked: false },
+                    '2.1': { completed: false, xp: 10, unlocked: false },
+                    '3.1': { completed: false, xp: 15, unlocked: false },
+                    '3.2': { completed: false, xp: 10, unlocked: false },
+                    '4.1': { completed: false, xp: 20, unlocked: false }
+                },
+                timers: {
+                    gameStartTime: null,
+                    levelStartTimes: {},
+                    levelCompletionTimes: {},
+                    totalPlayTime: 0
+                }
+            };
+
+            // Инициализируем достижения
+            window.achievements = {
+                firstQuest: { name: "Первый шаг", desc: "Выполните первый квест", unlocked: false },
+                fileMaster: { name: "Файловый мастер", desc: "Завершите все квесты по файловой системе", unlocked: false },
+                networkMaster: { name: "Сетевой детектив", desc: "Завершите все базовые сетевые квесты", unlocked: false },
+                networkGuru: { name: "Сетевой гуру", desc: "Завершите все продвинутые сетевые квесты", unlocked: false },
+                scriptMaster: { name: "Скриптовый маг", desc: "Создали свой первый bash-скрипт", unlocked: false },
+                allQuests: { name: "Великий сисадмин", desc: "Завершите все квесты", unlocked: false },
+                theoryMaster: { name: "Теоретик", desc: "Изучите всю теорию", unlocked: false },
+                level1Complete: { name: "Файловый эксперт", desc: "Завершите Уровень 1: Файловый мастер", unlocked: false },
+                level2Complete: { name: "Сетевой исследователь", desc: "Завершите Уровень 2: Сетевой детектив", unlocked: false },
+                level3Complete: { name: "Сетевой архитектор", desc: "Завершите Уровень 3: Сетевой гуру", unlocked: false },
+                level4Complete: { name: "Мастер скриптов", desc: "Завершите Уровень 4: Секретное задание", unlocked: false }
+            };
+
+            logToGameResults('Игра инициализирована. Нажмите "Начать игру" для запуска теста.');
+        };
+        document.head.appendChild(script);
+
+        // Тестовые функции
+        function logToGameResults(message) {
+            const results = document.getElementById('game-results');
+            const messageElement = document.createElement('div');
+            messageElement.textContent = message;
+            results.appendChild(messageElement);
+            results.scrollTop = results.scrollHeight;
+        }
+
+        function logToLevelResults(message) {
+            const results = document.getElementById('level-results');
+            const messageElement = document.createElement('div');
+            messageElement.textContent = message;
+            results.appendChild(messageElement);
+            results.scrollTop = results.scrollHeight;
+        }
+
+        function startGameTest() {
+            logToGameResults('Запуск игры...');
+            startGameTimer();
+            updateGameTimerDisplay();
+
+            const timerInterval = setInterval(() => {
+                if (gameData.timers.gameStartTime) {
+                    updateGameTimerDisplay();
+                }
+            }, 1000);
+
+            logToGameResults('Игра начата. Общий таймер запущен.');
+        }
+
+        function updateGameTimerDisplay() {
+            const gameTimerElement = document.getElementById('game-timer');
+            if (gameData.timers.gameStartTime) {
+                const currentTime = new Date();
+                const elapsedTime = currentTime - gameData.timers.gameStartTime;
+                gameTimerElement.textContent = formatTime(elapsedTime);
+            }
+        }
+
+        function completeTheoryTest() {
+            // Разблокируем квесты уровня 1
+            gameData.quests['1.1'].unlocked = true;
+            gameData.quests['1.2'].unlocked = true;
+
+            logToGameResults('Теория завершена. Квесты уровня 1 разблокированы.');
+        }
+
+        function startLevelTest(level) {
+            logToGameResults(`Начало уровня ${level}...`);
+            document.getElementById('current-level').textContent = level;
+
+            // Запускаем таймер уровня
+            startLevelTimer(level);
+
+            // Обновляем дисплей таймера
+            const timerInterval = setInterval(() => {
+                if (gameData.timers.levelStartTimes[level]) {
+                    updateLevelTimerDisplay(level);
+                }
+            }, 1000);
+
+            logToGameResults(`Уровень ${level} начат. Таймер уровня запущен.`);
+        }
+
+        function completeLevelTest(level) {
+            logToGameResults(`Завершение уровня ${level}...`);
+
+            // Завершаем все квесты уровня
+            const levelQuests = Object.keys(gameData.quests).filter(questId => questId.startsWith(level + '.'));
+            levelQuests.forEach(questId => {
+                gameData.quests[questId].completed = true;
+            });
+
+            // Останавливаем таймер уровня
+            stopLevelTimer(level);
+
+            logToGameResults(`Уровень ${level} завершен. Таймер уровня остановлен.`);
+            logToLevelResults(`Уровень ${level} завершен за: ${document.getElementById(`level-timer-${level}`).textContent}`);
+        }
+
+        function completeAllLevels() {
+            logToGameResults('Завершение всех уровней...');
+
+            // Завершаем все уровни по порядку
+            for (let level = 1; level <= 4; level++) {
+                completeLevelTest(level);
+            }
+
+            // Останавливаем общий таймер игры
+            stopGameTimer();
+            logToGameResults('Все уровни завершены. Общий таймер игры остановлен.');
+
+            // Показываем итоговое время
+            const finalTime = formatTime(gameData.timers.totalPlayTime);
+            logToGameResults(`Общее время прохождения игры: ${finalTime}`);
+        }
+    </script>
+</body>
+</html>
+<task_progress>
+- [x] Analyze current index.html structure
+- [x] Identify remaining issues
+- [x] Rewrite index.html completely
+- [x] Ensure all functions work properly
+- [x] Examine current script.js for timer implementation
+- [x] Add missing timer display elements to HTML
+- [x] Create test file for timer functionality
+- [x] Test the timer functionality
+- [x] Create comprehensive game timer test
+- [ ] Test the final implementation
+</task_progress>
+</write_to_file>

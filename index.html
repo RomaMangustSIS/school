@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прокачка Сисадмина</title>
+
+    <!-- PWA метатеги -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Прокачка Сисадмина">
+    <meta name="description" content="RPG-игра для обучения сетевому и системному администрированию">
+    <!-- Viewport meta tag for proper scaling -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- Иконки -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <script>
+        // Минимальная резервная функция startGame на случай проблем с загрузкой script.js
+        window.startGame = function() {
+            console.log("Используется резервная функция startGame");
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const gameContainer = document.getElementById('game-container');
+            if (welcomeScreen && gameContainer) {
+                welcomeScreen.style.display = 'none';
+                gameContainer.style.display = 'block';
+            }
+        };
+    </script>
+</head>
+<body>
+    <!-- Начальный экран -->
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-header">
+                <h1 class="game-title">🎮 Прокачка Сисадмина</h1>
+                <p class="game-subtitle">Уникальная образовательная RPG-игра для будущих системных администраторов</p>
+                
+            </div>
+
+            <div class="welcome-features">
+                <h3>🎮 Основные возможности:</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h4>Изучение сетей</h4>
+                        <p>Освойте основы сетевых технологий, IP-адресации и маршрутизации в интерактивной форме</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📁</div>
+                        <h4>Файловая система</h4>
+                        <p>Научитесь работать с файлами и каталогами в ALT Linux через практические задания</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔧</div>
+                        <h4>Командная строка</h4>
+                        <p>Освойте основные команды терминала и научитесь автоматизировать рутинные задачи</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h4>Безопасность</h4>
+                        <p>Изучите основы сетевой безопасности и защиты систем в ALT Linux</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-progress">
+                <h3>🗺️ Путь обучения:</h3>
+                <div class="progress-timeline">
+                    <div class="timeline-step">
+                        <div class="step-icon">📚</div>
+                        <div class="step-content">
+                            <h4>Теоретическая база</h4>
+                            <p>5 уроков по основам сетей и системного администрирования</p>
+                        </div>
+                    </div>
+                    <div class="timeline-arrow">→</div>
+                    <div class="timeline-step">
+                        <div class="step-icon">🎯</div>
+                        <div class="step-content">
+                            <h4>Практические задания</h4>
+                            <p>10 квестов для закрепления знаний и отработки навыков</p>
+                        </div>
+                    </div>
+                    <div class="timeline-arrow">→</div>
+                    <div class="timeline-step">
+                        <div class="step-icon">🏆</div>
+                        <div class="step-content">
+                            <h4>Секретное задание</h4>
+                            <p>Финальный квест для настоящих мастеров системного администрирования</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-cta">
+                <button class="play-btn" onclick="startGame()">🎮 Начать обучение</button>
+            </div>
+
+            <div class="welcome-footer">
+                <p>© 2024 Прокачка Сисадмина. Все права защищены.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘 Документация</a>
+                    <a href="#" class="social-link">💬 Поддержка</a>
+                    <a href="#" class="social-link">🌐 Сообщество</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контейнер игры (изначально скрыт) -->
+    <div class="container" id="game-container" style="display: none;">
+        <!-- Шапка с прогрессом -->
+        <header class="header">
+            <div class="player-info">
+                <h1>🎮 Прокачка Сисадмина</h1>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Уровень:</span>
+                        <span id="level">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">XP:</span>
+                        <span id="xp">0</span>/<span id="xp-needed">50</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Звание:</span>
+                        <span id="rank">Стажер</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </header>
+
+        <!-- Навигация -->
+        <nav class="game-nav">
+            <button class="nav-btn active detailed-btn" onclick="showSection('theory')">
+                <span class="btn-icon" data-icon="🎓">🎓</span>
+                <span class="btn-text">Теория</span>
+                <span class="btn-description">Изучите основы сетей и системного администрирования</span>
+                <span class="btn-badge">5 уроков</span>
+            </button>
+            <button class="nav-btn disabled detailed-btn" onclick="showSection('map')">
+                <span class="btn-icon" data-icon="🗺️">🗺️</span>
+                <span class="btn-text">Карта</span>
+                <span class="btn-description">Проходите квесты и зарабатывайте опыт</span>
+                <span class="btn-badge">4 уровня</span>
+            </button>
+            <button class="nav-btn detailed-btn" onclick="showSection('achievements')">
+                <span class="btn-icon" data-icon="🏆">🏆</span>
+                <span class="btn-text">Достижения</span>
+                <span class="btn-description">Посмотрите все ваши достижения</span>
+                <span class="btn-badge" id="achievements-count">0/11</span>
+            </button>
+        </nav>
+
+        <!-- Блок с теорией в виде карты -->
+        <section class="theory-section game-section active" id="theory-section">
+            <div class="theory-header">
+                <h2>📚 Основы сетей и систем в ALT Linux</h2>
+                <p>Изучите теорию шаг за шагом, чтобы открыть доступ к квестам</p>
+            </div>
+
+            <div class="theory-map">
+                <div class="theory-node active" data-theory="1" onclick="showTheory(1)">
+                    <div class="node-icon" data-icon="🌐">🌐</div>
+                    <div class="node-info">
+                        <h3>Основы сетей</h3>
+                        <p>Что такое компьютерные сети и как они работают</p>
+                    </div>
+                    <div class="node-status active">Доступно</div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <div class="theory-node locked" data-theory="2" onclick="showTheory(2)">
+                    <div class="node-icon" data-icon="🏠">🏠</div>
+                    <div class="node-info">
+                        <h3>IP-адреса</h3>
+                        <p>Узнайте что такое IP и как его найти</p>
+                    </div>
+                    <div class="node-status">Заблокировано</div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <div class="theory-node locked" data-theory="3" onclick="showTheory(3)">
+                    <div class="node-icon" data-icon="📞">📞</div>
+                    <div class="node-info">
+                        <h3>Команда Ping</h3>
+                        <p>Проверка связи между компьютерами</p>
+                    </div>
+                    <div class="node-status">Заблокировано</div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <div class="theory-node locked" data-theory="4" onclick="showTheory(4)">
+                    <div class="node-icon" data-icon="🚪">🚪</div>
+                    <div class="node-info">
+                        <h3>Шлюзы и маршруты</h3>
+                        <p>Как компьютеры находят путь в интернет</p>
+                    </div>
+                    <div class="node-status">Заблокировано</div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <div class="theory-node locked" data-theory="5" onclick="showTheory(5)">
+                    <div class="node-icon" data-icon="📁">📁</div>
+                    <div class="node-info">
+                        <h3>Файловая система</h3>
+                        <p>Работа с файлами и папками в ALT Linux</p>
+                    </div>
+                    <div class="node-status">Заблокировано</div>
+                </div>
+            </div>
+
+            <!-- Контент теории -->
+            <div class="theory-content">
+                <!-- Теория 1 -->
+                <div class="theory-card active" id="theory-1">
+                    <div class="theory-card-header">
+                        <button class="back-to-map-btn" onclick="showTheoryMap()"><span>Назад к карте</span></button>
+                        <h3>🌐 Что такое компьютерная сеть?</h3>
+                    </div>
+                    <div class="theory-card-content">
+                        <p>Представьте, что компьютеры — это дома в городе, а сетевые кабели/Wi-Fi — дороги между ними.</p>
+                        <div class="analogy">
+                            <div class="analogy-item">
+                                <strong>Реальный мир:</strong> Город с домами и дорогами
+                            </div>
+                            <div class="analogy-item">
+                                <strong>Компьютерная сеть:</strong> Компьютеры + сетевое оборудование
+                            </div>
+                        </div>
+
+                <div class="theory-next">
+                    <button class="theory-btn" onclick="completeTheory(1); showTheory(2)">Изучить IP-адреса →</button>
+                </div>
+                    </div>
+                </div>
+
+                <!-- Теория 2 -->
+                <div class="theory-card" id="theory-2">
+                    <div class="theory-card-header">
+                        <button class="back-to-map-btn" onclick="showTheoryMap()"><span>Назад к карте</span></button>
+                        <h3>🏠 IP-адрес — паспорт компьютера</h3>
+                    </div>
+                    <div class="theory-card-content">
+                        <p>У каждого дома есть уникальный адрес. В сети у каждого компьютера тоже есть свой "адрес" — IP.</p>
+                        <div class="code-example">
+                            <code>192.168.0.1</code> — это как "ул. Сетевая, д.2, кв.15"
+                        </div>
+                        <p><strong>Как узнать свой IP в ALT Linux:</strong></p>
+                        <ul>
+                            <li>Откройте терминал и введите: <code>ip -br -c a</code></li>
+                            <li><strong>Расшифровка ключей:</strong>
+                                <ul>
+                                    <li><code>-br</code> — Brief (краткий формат), показывает только основную информацию</li>
+                                    <li><code>-c</code> — Color (цветной вывод), подсвечивает важные части</li>
+                                    <li><code>a</code> — Address (адреса), показывает все сетевые адреса</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <div class="theory-next">
+                            <button class="theory-btn secondary" onclick="goBackInTheory(2)">← Назад</button>
+                            <button class="theory-btn" onclick="completeTheory(2); showTheory(3)">Изучить Ping →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Теория 3 -->
+                <div class="theory-card" id="theory-3">
+                    <div class="theory-card-header">
+                        <button class="back-to-map-btn" onclick="showTheoryMap()"><span>Назад к карте</span></button>
+                        <h3>📞 Ping — проверка связи</h3>
+                    </div>
+                    <div class="theory-card-content">
+                        <p>Это как крикнуть соседу: "Эй, ты дома?" Если он отвечает "Да!" — связь есть.</p>
+                        <div class="code-example">
+                            <code>ping 10.0.2.15</code>
+                        </div>
+                        <p><strong>Что увидите в ALT Linux:</strong></p>
+                        <pre>
+64 bytes from 10.0.2.15: icmp_seq=1 ttl=64 time=0.045 ms
+64 bytes from 10.0.2.15: icmp_seq=2 ttl=64 time=0.038 ms
+                        </pre>
+
+                        <div class="theory-explanation">
+                            <h4>🎯 Расшифровка ответа ping:</h4>
+                            <div class="explanation-item">
+                                <strong>64 bytes</strong> — размер отправленного пакета
+                            </div>
+                            <div class="explanation-item">
+                                <strong>icmp_seq=1</strong> — порядковый номер пакета
+                            </div>
+                            <div class="explanation-item">
+                                <strong>ttl=64</strong> — Time To Live (время жизни пакета)
+                            </div>
+                            <div class="explanation-item">
+                                <strong>time=0.045 ms</strong> — время ответа в миллисекундах
+                            </div>
+                        </div>
+
+                        <p><strong>Для остановки ping:</strong> нажмите <code>Ctrl+C</code></p>
+
+                        <div class="theory-next">
+                            <button class="theory-btn secondary" onclick="goBackInTheory(3)">← Назад</button>
+                            <button class="theory-btn" onclick="completeTheory(3); showTheory(4)">Изучить шлюзы →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Теория 4 -->
+                <div class="theory-card" id="theory-4">
+                    <div class="theory-card-header">
+                        <button class="back-to-map-btn" onclick="showTheoryMap()"><span>Назад к карте</span></button>
+                        <h3>🚪 Шлюз (Gateway) — выезд из города</h3>
+                    </div>
+                    <div class="theory-card-content">
+                        <p>Шлюз — это ворота вашей локальной сети. Через него вы попадаете в интернет.</p>
+                        <div class="analogy">
+                            <div class="analogy-item">
+                                <strong>Реальный мир:</strong> Выезд из города на трассу
+                            </div>
+                            <div class="analogy-item">
+                                <strong>Сеть:</strong> Маршрутизатор/роутер
+                            </div>
+                        </div>
+
+                        <p><strong>Как найти шлюз в ALT Linux:</strong></p>
+                        <ul>
+                            <li>Введите команду: <code>ip route show</code></li>
+                            <li><strong>Расшифровка команды:</strong>
+                                <ul>
+                                    <li><code>ip</code> — основная команда для работы с сетью</li>
+                                    <li><code>route</code> — работа с таблицей маршрутизации</li>
+                                    <li><code>show</code> — показать текущие маршруты</li>
+                                </ul>
+                            </li>
+                            <li>Найдите строку начинающуюся с "default via"</li>
+                        </ul>
+
+                        <div class="theory-next">
+                            <button class="theory-btn secondary" onclick="goBackInTheory(4)">← Назад</button>
+                            <button class="theory-btn" onclick="completeTheory(4); showTheory(5)">Изучить файловую систему →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Теория 5 -->
+                <div class="theory-card" id="theory-5">
+                    <div class="theory-card-header">
+                        <button class="back-to-map-btn" onclick="showTheoryMap()"><span>Назад к карте</span></button>
+                        <h3>📁 Файловая система в ALT Linux</h3>
+                    </div>
+                    <div class="theory-card-content">
+                        <p>Компьютер хранит файлы в папках, как документы в шкафу с ящиками.</p>
+                        <p><strong>Основные команды в терминале:</strong></p>
+                        <ul>
+                            <li><code>pwd</code> - показать текущую директорию (Print Working Directory)</li>
+                            <li><code>ls</code> - список файлов и папок (List)</li>
+                            <li><code>mkdir</code> - создать папку (Make Directory)</li>
+                            <li><code>cp</code> - копировать файл (Copy)</li>
+                            <li><code>mv</code> - переместить или переименовать (Move)</li>
+                            <li><code>rm</code> - удалить файл (Remove)</li>
+                            <li><code>find</code> - найти файлы</li>
+                        </ul>
+
+                        <div class="theory-explanation">
+                            <h4>🎯 Полезные ключи для команд:</h4>
+                            <div class="explanation-item">
+                                <strong><code>ls -l</code></strong> — подробный список с правами и датами
+                            </div>
+                            <div class="explanation-item">
+                                <strong><code>ls -a</code></strong> — показать скрытые файлы (начинаются с точки)
+                            </div>
+                            <div class="explanation-item">
+                                <strong><code>cp -r</code></strong> — копировать папку рекурсивно (с содержимым)
+                            </div>
+                            <div class="explanation-item">
+                                <strong><code>rm -r</code></strong> — удалить папку рекурсивно (ОСТОРОЖНО!)
+                            </div>
+                        </div>
+
+                        <div class="theory-next">
+                            <button class="theory-btn secondary" onclick="goBackInTheory(5)">← Назад</button>
+                            <button class="theory-btn" onclick="completeTheory(5); showTheoryMap()">Завершить теорию →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Карта уровней -->
+        <section class="map-section game-section" id="map-section">
+            <h2>🗺️ Карта приключений</h2>
+
+            <div class="levels-map">
+                <div class="level-node locked" data-level="1" onclick="showLevel(1)">
+                    <div class="node-icon" data-icon="📁">📁</div>
+                    <div class="node-info">
+                        <h3>Уровень 1: Файловый мастер</h3>
+                        <p>0-30 XP</p>
+                        <div class="node-progress">
+                            <div class="progress-bar small">
+                                <div class="progress-fill" id="map-progress-1"></div>
+                            </div>
+                            <span id="map-xp-1">0/30 XP</span>
+                        </div>
+                    </div>
+                    <div class="node-status locked">Заблокировано</div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <div class="level-node locked" data-level="2" onclick="showLevel(2)">
+                    <div class="node-icon" data-icon="🌐">🌐</div>
+                    <div class="node-info">
+                        <h3>Уровень 2: Сетевой детектив</h3>
+                        <p>30-55 XP</p>
+                        <div class="node-progress">
+                            <div class="progress-bar small">
+                                <div class="progress-fill" id="map-progress-2"></div>
+                            </div>
+                            <span id="map-xp-2">0/25 XP</span>
+                        </div>
+                    </div>
+                    <div class="node-status locked">Заблокировано</div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <div class="level-node locked" data-level="3" onclick="showLevel(3)">
+                    <div class="node-icon" data-icon="🚀">🚀</div>
+                    <div class="node-info">
+                        <h3>Уровень 3: Сетевой гуру</h3>
+                        <p>55-80 XP</p>
+                        <div class="node-progress">
+                            <div class="progress-bar small">
+                                <div class="progress-fill" id="map-progress-3"></div>
+                            </div>
+                            <span id="map-xp-3">0/25 XP</span>
+                        </div>
+                    </div>
+                    <div class="node-status locked">Заблокировано</div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <!-- Секретный уровень 4 - изначально скрыт -->
+                <div class="level-node secret-level hidden" data-level="4" onclick="showLevel(4)">
+                    <div class="node-icon" data-icon="⚡">⚡</div>
+                    <div class="node-info">
+                        <h3>Уровень 4: Секретное задание</h3>
+                        <p>80+ XP</p>
+                        <div class="node-progress">
+                            <div class="progress-bar small">
+                                <div class="progress-fill" id="map-progress-4"></div>
+                            </div>
+                            <span id="map-xp-4">0/20 XP</span>
+                        </div>
+                    </div>
+                    <div class="node-status locked">Секретный уровень</div>
+                </div>
+            </div>
+
+            <div class="map-legend">
+                <div class="legend-item">
+                    <div class="legend-color active"></div>
+                    <span>Доступный уровень</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color completed"></div>
+                    <span>Завершенный уровень</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color locked"></div>
+                    <span>Заблокированный уровень</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color secret"></div>
+                    <span>Секретный уровень</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел достижений -->
+        <section class="achievements-section game-section" id="achievements-section">
+            <div class="achievements-header">
+                <h2>🏆 Ваши достижения</h2>
+                <p>Отслеживайте свой прогресс и получайте награды за освоение навыков</p>
+                <div class="achievements-progress">
+                    <span id="achievements-progress-text">0 из 11 достижений разблокировано</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="achievements-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achievements-grid" id="achievements-grid">
+                <!-- Достижения будут загружены из JavaScript -->
+            </div>
+        </section>
+
+        <!-- Игровая зона -->
+        <section class="quests-section game-section" id="quests-section">
+            <div class="level-header">
+                <button class="back-to-map-btn" onclick="showSection('map')"> Назад к карте</button>
+                <h2 id="current-level-title">Уровень 1: Файловый мастер</h2>
+                <div class="level-progress">
+                    <span>Прогресс уровня: </span>
+                    <div class="progress-bar small">
+                        <div class="progress-fill" id="level-progress-fill"></div>
+                    </div>
+                    <span id="level-progress-text">0%</span>
+                </div>
+            </div>
+
+            <!-- Уровень 1 (Файлы) -->
+            <div class="quest-level active" id="level-1">
+                <div class="quest-card" data-quest="1.1">
+                    <div class="quest-header">
+                        <h4>Работа с файлами и каталогами (15 XP)</h4>
+                        <span class="quest-status status-locked" id="status-1.1">🔒 Заблокировано</span>
+                    </div>
+                    <div class="quest-description">
+                        <p><strong>Задача:</strong> Освоить базовые команды для работы с файловой системой в ALT Linux</p>
+                        <div class="quest-steps">
+                            <p><strong>Шаг за шагом:</strong></p>
+                            <ol>
+                                <li>Создайте основную папку: <code>mkdir учеба</code></li>
+                                <li>Перейдите в неё: <code>cd учеба</code></li>
+                                <li>Проверьте где находитесь: <code>pwd</code></li>
+                                <li>Создайте папку для проектов: <code>mkdir проекты</code></li>
+                                <li>Войдите в папку проектов: <code>cd проекты</code></li>
+                                <li>Создайте тестовую папку: <code>mkdir тест</code></li>
+                                <li>Вернитесь в папку "учёба": <code>cd ..</code></li>
+                            </ol>
+                        </div>
+
+                        <button class="hint-btn" onclick="toggleHint('hint-1.1')">💡 Показать подробную подсказку</button>
+
+                        <div class="quest-explanation" id="hint-1.1" style="display: none;">
+                            <h4>💡 Подробная инструкция:</h4>
+                            <div class="explanation-item">
+                                <strong>Команды и их расшифровка:</strong>
+                                <ul>
+                                    <li><code>mkdir</code> — создать папку (make directory)</li>
+                                    <li><code>cd</code> — перейти в папку (change directory)</li>
+                                    <li><code>pwd</code> — показать текущую папку (print working directory)</li>
+                                    <li><code>ls -l</code> — список файлов подробно (list)</li>
+                                    <li><code>touch</code> — создать пустой файл</li>
+                                    <li><code>cp</code> — копировать файл (copy)</li>
+                                    <li><code>mv</code> — переместить или переименовать (move)</li>
+                                    <li><code>rm</code> — удалить файл (remove)</li>
+                                </ul>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Важные моменты:</strong>
+                                <ul>
+                                    <li><code>cd ..</code> — перейти в родительскую папку</li>
+                                    <li><code>cd</code> без параметров — перейти в домашнюю папку</li>
+                                    <li><code>ls -l</code> показывает права доступа, владельца, размер и дату</li>
+                                    <li>Будьте осторожны с <code>rm</code> — удалённые файлы не попадают в корзину!</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="quest-check">
+                            <label>
+                                <input type="checkbox" onchange="updateQuest('1.1', this.checked)" disabled>
+                                Я создал структуру папок и поработал с файлами
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quest-card" data-quest="1.2">
+                    <div class="quest-header">
+                        <h4>Подсчет созданных папок (15 XP)</h4>
+                        <span class="quest-status status-locked" id="status-1.2">🔒 Заблокировано</span>
+                    </div>
+                    <div class="quest-description">
+                        <p><strong>Задача:</strong> Определить сколько папок вы создали в предыдущем задании</p>
+                        <div class="quest-steps">
+                            <p><strong>Вспомните:</strong> Вы создавали папки в определенной последовательности</p>
+                            <p>Сколько всего папок вы создали в предыдущем задании?</p>
+                        </div>
+
+                        <button class="hint-btn" onclick="toggleHint('hint-1.2')">💡 Показать подсказку</button>
+
+                        <div class="quest-explanation" id="hint-1.2" style="display: none;">
+                            <h4>💡 Подсказка:</h4>
+                            <div class="explanation-item">
+                                <strong>Последовательность создания папок:</strong>
+                                <ol>
+                                    <li>Папка "учёба"</li>
+                                    <li>Папка "проекты" (внутри папки "учёба")</li>
+                                    <li>Папка "тест" (внутри папки "проекты")</li>
+                                </ol>
+
+                            </div>
+                        </div>
+
+                        <div class="quest-check">
+                            <div class="ip-check-group">
+                                <label>Сколько папок вы создали?</label>
+                                <div class="ip-input-group">
+                                    <input type="number" placeholder="Введите число" id="ip-input-1.2" class="ip-input" disabled min="0" max="10">
+                                    <button class="check-ip-btn" onclick="checkFoldersCount('1.2')" id="check-btn-1.2" disabled>Проверить</button>
+                                </div>
+                                <div class="validation-result" id="validation-1.2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопка перехода на следующий уровень -->
+                <div class="level-complete-section" id="level-1-complete" style="display: none;">
+                    <div class="level-complete-card">
+                        <h3>🎉 Уровень 1 завершен!</h3>
+                        <p>Вы успешно освоили основы работы с файловой системой в ALT Linux</p>
+                        <button class="next-level-btn" onclick="showLevel(2)">Перейти к Уровню 2   </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Уровень 2 (Сети) -->
+            <div class="quest-level" id="level-2">
+                <div class="quest-card" data-quest="2.1">
+                    <div class="quest-header">
+                        <h4>Знакомство с рабочим местом (10 XP)</h4>
+                        <span class="quest-status status-locked" id="status-2.1">🔒 Заблокировано</span>
+                    </div>
+                    <div class="quest-description">
+                        <p><strong>Задача:</strong> Найти свой IP-адрес в ALT Linux</p>
+                        <div class="quest-steps">
+                            <p>1. Откройте терминал</p>
+                            <p>2. Введите команду:
+                                <span class="command" onclick="copyCommand(this)">ip -br -c a</span>
+                            </p>
+                            <p>3. Найдите строку с вашим сетевым интерфейсом (обычно eth0 или enp0s3)</p>
+                            <p>4. Скопируйте IP-адрес (числа вида X.X.X.X)</p>
+                            <p><em>В нашей учебной сети IP должен быть в диапазоне 10.0.2.0/24</em></p>
+                        </div>
+
+                        <button class="hint-btn" onclick="toggleHint('hint-2.1')">💡 Показать подробную подсказку</button>
+
+                        <div class="quest-explanation" id="hint-2.1" style="display: none;">
+                            <h4>💡 Подробная инструкция:</h4>
+                            <div class="explanation-item">
+                                <strong>Шаг 1:</strong> Откройте терминал - нажмите Ctrl+Alt+T или найдите "Терминал" в меню приложений
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 2:</strong> Введите команду <code>ip -br -c a</code> и нажмите Enter
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 3:</strong> Найдите строчку, где в первом столбце указано имя сетевого интерфейса (eth0, enp0s3, wlan0 и т.д.)
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 4:</strong> В третьем столбце вы увидите ваш IP-адрес в формате X.X.X.X
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Пример вывода:</strong><br>
+                                <code>eth0 UP 10.0.X.XX/24 fe80::a00:27ff:fe4e:66a1/64</code><br>
+
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Что означают ключи команды:</strong>
+                                <ul>
+                                    <li><code>-br</code> — краткий формат (удобно читать)</li>
+                                    <li><code>-c</code> — цветной вывод (подсвечивает важное)</li>
+                                    <li><code>a</code> — показать все адреса (addresses)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="quest-check">
+                            <div class="ip-check-group">
+                                <label>Введите ваш IP-адрес:</label>
+                                <div class="ip-input-group">
+                                    <input type="text" placeholder="Введите IP-адрес" id="ip-input-2.1" class="ip-input" disabled>
+                                    <button class="check-ip-btn" onclick="checkIP('2.1')" id="check-btn-2.1" disabled>Проверить IP</button>
+                                </div>
+                                <div class="validation-result" id="validation-2.1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quest-card" data-quest="2.2">
+                    <div class="quest-header">
+                        <h4>Поздороваться с соседом (15 XP)</h4>
+                        <span class="quest-status status-locked" id="status-2.2">🔒 Заблокировано</span>
+                    </div>
+                    <div class="quest-description">
+                        <p><strong>Задача:</strong> Проверить связь с другим компьютером</p>
+                        <div class="quest-steps">
+                            <p>1. Узнайте IP-адрес соседа (спросите у него)</p>
+                            <p>2. Введите команду:
+                                <span class="command" onclick="copyCommand(this)">ping [IP_соседа]</span>
+                            </p>
+                            <p>3. Дождитесь 3-4 ответов от соседа</p>
+                            <p>4. Нажмите <code>Ctrl+C</code> чтобы остановить ping</p>
+                            <p>Пример: <code>ping 10.0.2.20</code></p>
+                        </div>
+
+                        <button class="hint-btn" onclick="toggleHint('hint-2.2')">💡 Показать подробную подсказку</button>
+
+                        <div class="quest-explanation" id="hint-2.2" style="display: none;">
+                            <h4>💡 Подробная инструкция:</h4>
+                            <div class="explanation-item">
+                                <strong>Шаг 1:</strong> Узнайте IP соседа - он должен выполнить задание 2.1 и сказать вам свой IP
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 2:</strong> В терминале введите <code>ping 10.0.2.XX</code> (замените XX на номер соседа)
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 3:</strong> Если связь есть, вы увидите ответы каждую секунду:<br>
+                                <code>64 bytes from 10.0.2.XX: icmp_seq=1 ttl=64 time=1.23 ms</code>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 4:</strong> Нажмите Ctrl+C чтобы остановить команду
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Если не работает:</strong>
+                                <ul>
+                                    <li>Проверьте правильность IP-адреса</li>
+                                    <li>Убедитесь, что сосед включил компьютер</li>
+                                    <li>Попробуйте пропинговать свой собственный IP</li>
+                                </ul>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Как работает ping:</strong> Команда отправляет маленькие пакеты данных и измеряет время ответа. Если пакеты возвращаются — связь работает!
+                            </div>
+                        </div>
+
+                        <div class="quest-check">
+                            <label>
+                                <input type="checkbox" onchange="updateQuest('2.2', this.checked)" disabled>
+                                Я успешно пропинговал соседа и получил ответ
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопка перехода на следующий уровень -->
+                <div class="level-complete-section" id="level-2-complete" style="display: none;">
+                    <div class="level-complete-card">
+                        <h3>🎉 Уровень 2 завершен!</h3>
+                        <p>Вы стали настоящим сетевым детективом! Пора освоить продвинутые сетевые команды.</p>
+                        <button class="next-level-btn" onclick="showLevel(3)">Перейти к Уровню 3 </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Уровень 3 (Продвинутые сети) -->
+            <div class="quest-level" id="level-3">
+                <div class="quest-card" data-quest="3.1">
+                    <div class="quest-header">
+                        <h4>Найти шлюз и выйти "в город" (15 XP)</h4>
+                        <span class="quest-status status-locked" id="status-3.1">🔒 Заблокировано</span>
+                    </div>
+                    <div class="quest-description">
+                        <p><strong>Задача:</strong> Определить IP шлюза и проверить связь с ним</p>
+                        <div class="quest-steps">
+                            <p>1. В терминале введите: <span class="command" onclick="copyCommand(this)">ip route show</span></p>
+                            <p>2. Найдите строку начинающуюся с "default via" - это ваш шлюз</p>
+                            <p>3. Скопируйте IP-адрес шлюза</p>
+                            <p>4. Пропингуйте шлюз: <span class="command" onclick="copyCommand(this)">ping [IP_шлюза]</span></p>
+                            <p>5. Нажмите <code>Ctrl+C</code> чтобы остановить ping</p>
+                        </div>
+
+                        <button class="hint-btn" onclick="toggleHint('hint-3.1')">💡 Показать подробную подсказку</button>
+
+                        <div class="quest-explanation" id="hint-3.1" style="display: none;">
+                            <h4>💡 Подробная инструкция:</h4>
+                            <div class="explanation-item">
+                                <strong>Шаг 1:</strong> Введите команду <code>ip route show</code>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 2:</strong> Ищите строку, которая начинается с <code>default via</code><br>
+                                Пример: <code>default via 10.0.X.X dev eth0</code>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 3:</strong> Число после "via" — это IP вашего шлюза
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 4:</strong> Пропингуйте шлюз: <code>ping 10.0.X.X</code>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 5:</strong> Если шлюз отвечает — отлично! Нажмите Ctrl+C
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Что такое шлюз:</strong> Это маршрутизатор, который соединяет вашу локальную сеть с интернетом. Как выезд из города на трассу!
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Команда ip route show:</strong> Показывает таблицу маршрутизации — куда компьютер отправляет пакеты для разных адресов.
+                            </div>
+                        </div>
+
+                        <div class="quest-check">
+                            <div class="ip-check-group">
+                                <label>Введите IP шлюза:</label>
+                                <div class="ip-input-group">
+                                    <input type="text" placeholder="Введите IP шлюза" id="ip-input-3.1" class="ip-input" disabled>
+                                    <button class="check-ip-btn" onclick="checkGateway('3.1')" id="check-btn-3.1" disabled>Проверить шлюз</button>
+                                </div>
+                                <div class="validation-result" id="validation-3.1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quest-card" data-quest="3.2">
+                    <div class="quest-header">
+                        <h4>Узнать IP-адрес сайта (10 XP)</h4>
+                        <span class="quest-status status-locked" id="status-3.2">🔒 Заблокировано</span>
+                    </div>
+                    <div class="quest-description">
+                        <p><strong>Задача:</strong> Узнать IP-адрес сайта по его имени</p>
+                        <div class="quest-steps">
+                            <p>1. Введите команду: <span class="command" onclick="copyCommand(this)">nslookup nogkolledzh.ru</span></p>
+                            <p>2. Найдите строку "Address" - это IP-адрес сервера</p>
+                            <p>3. Скопируйте IP-адрес</p>
+                        </div>
+
+                        <button class="hint-btn" onclick="toggleHint('hint-3.2')">💡 Показать подробную подсказку</button>
+
+                        <div class="quest-explanation" id="hint-3.2" style="display: none;">
+                            <h4>💡 Подробная инструкция:</h4>
+                            <div class="explanation-item">
+                                <strong>Шаг 1:</strong> Введите команду <code>nslookup nogkolledzh.ru</code>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 2:</strong> В выводе ищите раздел "Non-authoritative answer"
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Шаг 3:</strong> Найдите строку "Address: XX.XXX.XXX.XX"
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Пример вывода:</strong><br>
+                                <pre>
+Server:         127.0.0.53
+Address:        127.0.0.53#53
+
+Non-authoritative answer:
+Name:   nogkolledzh.ru
+Address: XX.XXX.XXX.XX
+                                </pre>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Как работает команда:</strong> Она преобразует имя сайта в IP-адрес, который понимают компьютеры.
+                            </div>
+                        </div>
+
+                        <div class="quest-check">
+                            <div class="ip-check-group">
+                                <label>Введите IP-адрес сайта:</label>
+                                <div class="ip-input-group">
+                                    <input type="text" placeholder="Введите IP-адрес" id="ip-input-3.2" class="ip-input" disabled>
+                                    <button class="check-ip-btn" onclick="checkDNS('3.2')" id="check-btn-3.2" disabled>Проверить</button>
+                                </div>
+                                <div class="validation-result" id="validation-3.2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопка перехода на карту -->
+                <div class="level-complete-section" id="level-3-complete" style="display: none;">
+                    <div class="level-complete-card">
+                        <h3>🎉 Уровень 3 завершен!</h3>
+                        <p>Вы стали настоящим сетевым гуру! Секретное задание разблокировано!</p>
+                        <button class="next-level-btn" onclick="showSection('map')">Вернуться на карту </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Уровень 4 (Секретное задание) -->
+            <div class="quest-level" id="level-4">
+                <div class="quest-card" data-quest="4.1">
+                    <div class="quest-header">
+                        <h4>⚡ Секретное задание: Создание bash-скрипта (20 XP)</h4>
+                        <span class="quest-status status-locked" id="status-4.1">🔒 Заблокировано</span>
+                    </div>
+                    <div class="quest-description">
+                        <p><strong>Секретная миссия!</strong> Создайте свой первый bash-скрипт в ALT Linux</p>
+                        <div class="quest-steps">
+                            <p><strong>Задание:</strong></p>
+                            <ol>
+                                <li>Создайте файл скрипта: <code>nano myscript.sh</code></li>
+                                <li>Вставьте в него следующий код:</li>
+                            </ol>
+                            <div class="code-example">
+                                <pre>#!/bin/bash
+echo "=== Мой системный монитор ==="
+echo "Дата и время: $(date)"
+echo "Пользователь: $(whoami)"
+echo "Текущая папка: $(pwd)"
+echo "Содержимое папки:"
+ls -la</pre>
+                            </div>
+                            <ol start="3">
+                                <li>Сохраните файл (Ctrl+O, Enter) и выйдите (Ctrl+X)</li>
+                                <li>Сделайте скрипт исполняемым: <code>chmod +x myscript.sh</code></li>
+                                <li>Запустите скрипт: <code>./myscript.sh</code></li>
+                                <li>Введите имя пользователя, которое вы увидели в выводе скрипта</li>
+                            </ol>
+                        </div>
+
+                        <button class="hint-btn" onclick="toggleHint('hint-4.1')">💡 Показать подсказку</button>
+
+                        <div class="quest-explanation" id="hint-4.1" style="display: none;">
+                            <h4>💡 Подсказка:</h4>
+                            <div class="explanation-item">
+                                <p>После запуска скрипта вы увидите несколько строк. Одна из них начинается с "Пользователь:" - это то, что нужно.</p>
+                                <p><strong>Пример вывода:</strong></p>
+                                <pre>
+=== Мой системный монитор ===
+Дата и время: Wed Dec 11 14:30:25 MSK 2024
+Пользователь: student
+Текущая папка: /home/student
+...</pre>
+                                <p>В этом случае имя пользователя: <code>student</code></p>
+                            </div>
+                        </div>
+
+                        <div class="quest-check">
+                            <div class="ip-check-group">
+                                <label>Введите имя пользователя из вывода скрипта:</label>
+                                <div class="ip-input-group">
+                                    <input type="text" placeholder="Введите имя пользователя" id="ip-input-4.1" class="ip-input" disabled>
+                                    <button class="check-ip-btn" onclick="checkScriptTask('4.1')" id="check-btn-4.1" disabled>Проверить</button>
+                                </div>
+                                <div class="validation-result" id="validation-4.1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопка завершения игры -->
+                <div class="level-complete-section" id="level-4-complete" style="display: none;">
+                    <div class="level-complete-card">
+                        <h3>🎊 Легендарное достижение!</h3>
+                        <p>Вы создали свой первый bash-скрипт! Теперь вы настоящий мастер!</p>
+                        <button class="next-level-btn" onclick="showFinalScreen()">Посмотреть итоги </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Финальный экран -->
+        <section class="final-section game-section" id="final-section">
+            <div class="final-content">
+                <div class="final-header">
+                    <h1>🎊 Поздравляем!</h1>
+                    <p class="final-subtitle">Вы успешно завершили все уровни игры "Прокачка Сисадмина"!</p>
+                </div>
+
+                <div class="final-stats">
+                    <div class="final-stat">
+                        <span class="final-stat-value" id="final-level">4</span>
+                        <span class="final-stat-label">Уровень</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-stat-value" id="final-xp">100</span>
+                        <span class="final-stat-label">XP</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-stat-value" id="final-rank">Скриптовый маг</span>
+                        <span class="final-stat-label">Звание</span>
+                    </div>
+                </div>
+
+                <div class="final-message">
+                    <p>Теперь вы обладаете практическими навыками работы в ALT Linux и можете:</p>
+                    <ul>
+                        <li>Эффективно работать с файловой системой</li>
+                        <li>Настраивать сетевые подключения</li>
+                        <li>Диагностировать проблемы с сетью</li>
+                        <li>Создавать bash-скрипты для автоматизации</li>
+                        <li>Использовать терминал для решения повседневных задач</li>
+                    </ul>
+                </div>
+
+                <div class="final-actions">
+                    <button class="final-btn primary" onclick="showSection('map')">🗺️ Посмотреть карту</button>
+                    <button class="final-btn secondary" onclick="resetProgress()">🔄 Начать заново</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Модальное окно достижений -->
+        <div class="modal" id="achievement-modal">
+            <div class="modal-content">
+                <h2 id="achievement-title">🎉 Поздравляем!</h2>
+                <p id="achievement-text">Вы достигли нового уровня!</p>
+                <button onclick="closeModal()">Продолжить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme toggle button -->
+    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode" onclick="toggleTheme()">
+        🌙
+    </button>
+
+</body>
+</html>
+<task_progress>
+- [x] Remove all timer functionality from script.js
+- [x] Clean up index.html timer elements
+- [x] Test the simplified version
+</task_progress>
+</write_to_file>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Test</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .test-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+        }
+
+        .test-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .test-node {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid var(--border-color);
+        }
+
+        .test-node.active {
+            border-color: var(--primary-color);
+            background: #f0f4ff;
+        }
+
+        .test-node-icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+
+        .test-info {
+            flex-grow: 1;
+        }
+
+        .test-info h4 {
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .test-info p {
+            margin: 5px 0 0 0;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Theme Test Page</h1>
+        <p>This page tests the enhanced dark theme and new light theme interface.</p>
+
+        <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()">🌙</button>
+
+        <div class="test-section">
+            <h2>Navigation Buttons</h2>
+            <div class="test-buttons">
+                <button class="detailed-btn active">
+                    <span class="btn-icon" data-icon="🎓">🎓</span>
+                    <span class="btn-text">Теория</span>
+                    <span class="btn-description">Изучите основы сетей и системного администрирования</span>
+                    <span class="btn-badge">5 уроков</span>
+                </button>
+                <button class="detailed-btn disabled">
+                    <span class="btn-icon" data-icon="🗺️">🗺️</span>
+                    <span class="btn-text">Карта</span>
+                    <span class="btn-description">Проходите квесты и зарабатывайте опыт</span>
+                    <span class="btn-badge">4 уровня</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Theory Buttons</h2>
+            <div class="test-buttons">
+                <button class="theory-btn">Изучить IP-адреса →</button>
+                <button class="theory-btn secondary">← Назад</button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Map Nodes</h2>
+            <div class="test-node active">
+                <div class="test-node-icon" data-icon="🌐">🌐</div>
+                <div class="test-info">
+                    <h4>Основы сетей</h4>
+                    <p>Что такое компьютерные сети и как они работают</p>
+                </div>
+                <div class="node-status">Доступно</div>
+            </div>
+
+            <div class="test-node completed">
+                <div class="test-node-icon" data-icon="🏠">🏠</div>
+                <div class="test-info">
+                    <h4>IP-адреса</h4>
+                    <p>Узнайте что такое IP и как его найти</p>
+                </div>
+                <div class="node-status">Изучено</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Color Palette</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                <div style="width: 100px; height: 100px; background: var(--primary-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">Primary</div>
+                <div style="width: 100px; height: 100px; background: var(--secondary-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">Secondary</div>
+                <div style="width: 100px; height: 100px; background: var(--accent-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">Accent</div>
+                <div style="width: 100px; height: 100px; background: var(--highlight-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: black;">Highlight</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Theme Info</h2>
+            <p id="theme-info">Current theme: light</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+            }
+
+            document.getElementById('theme-info').textContent = `Current theme: ${newTheme}`;
+        }
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', initialTheme);
+
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                themeToggle.textContent = initialTheme === 'dark' ? '☀️' : '🌙';
+            }
+
+            document.getElementById('theme-info').textContent = `Current theme: ${initialTheme}`;
+        });
+    </script>
+</body>
+</html>

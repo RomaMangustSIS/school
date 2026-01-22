@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Button Styles</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Button Arrow Removal Test</h1>
+
+    <div class="test-section">
+        <h2>Primary Theory Button (should have no arrow)</h2>
+        <button class="theory-btn">Изучить IP-адреса</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Secondary Theory Button (should have no arrow)</h2>
+        <button class="theory-btn secondary">← Назад</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Next Level Button (should still have arrow)</h2>
+        <button class="next-level-btn">Перейти к Уровню 2</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Back to Map Button (should still have arrow)</h2>
+        <button class="back-to-map-btn"><span>Назад к карте</span></button>
+    </div>
+
+    <div class="test-section">
+        <h2>Play Button (should have no arrow)</h2>
+        <button class="play-btn">🎮 Начать обучение</button>
+    </div>
+
+    <script>
+        // Test that theory buttons don't have arrows
+        const theoryButtons = document.querySelectorAll('.theory-btn');
+        theoryButtons.forEach(btn => {
+            const computedStyle = window.getComputedStyle(btn, '::after');
+            const content = computedStyle.getPropertyValue('content');
+            console.log(`Button "${btn.textContent}" ::after content: "${content}"`);
+        });
+
+        // Test secondary theory button
+        const secondaryBtn = document.querySelector('.theory-btn.secondary');
+        const secondaryBeforeStyle = window.getComputedStyle(secondaryBtn, '::before');
+        const secondaryBeforeContent = secondaryBeforeStyle.getPropertyValue('content');
+        console.log(`Secondary button ::before content: "${secondaryBeforeContent}"`);
+    </script>
+</body>
+</html>

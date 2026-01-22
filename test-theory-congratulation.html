@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест поздравления с прохождением теории</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-steps {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .success {
+            background: #dff0d8;
+            color: #3c763d;
+        }
+        .error {
+            background: #f2dede;
+            color: #a94442;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест поздравления с прохождением теории</h1>
+
+    <div class="test-steps">
+        <h3>Шаги для тестирования:</h3>
+        <ol>
+            <li>Откройте index.html в браузере</li>
+            <li>Нажмите "Начать обучение"</li>
+            <li>Пройдите все 5 уроков теории, нажимая "Изучить..." кнопки</li>
+            <li>После завершения 5-го урока должно появиться поздравление</li>
+            <li>Проверьте, что появилось модальное окно с текстом: "Вы успешно завершили изучение всей теории!"</li>
+            <li>Проверьте, что разблокировалось достижение "Теоретик"</li>
+            <li>Проверьте, что разблокировались квесты первого уровня</li>
+        </ol>
+    </div>
+
+    <button onclick="testTheoryCompletion()">Проверить реализацию</button>
+
+    <div class="result" id="test-result">
+        <!-- Результаты теста будут здесь -->
+    </div>
+
+    <script>
+        function testTheoryCompletion() {
+            const resultDiv = document.getElementById('test-result');
+            resultDiv.innerHTML = 'Тестирование...';
+            resultDiv.className = 'result';
+
+            // Проверяем, что функция существует
+            if (typeof showTheoryCompletionCongratulation === 'function') {
+                resultDiv.innerHTML = '✅ Функция showTheoryCompletionCongratulation успешно добавлена';
+                resultDiv.className = 'result success';
+            } else {
+                resultDiv.innerHTML = '❌ Функция showTheoryCompletionCongratulation не найдена';
+                resultDiv.className = 'result error';
+            }
+        }
+
+        // Проверяем, что функция вызывается в checkTheoryCompletion
+        function checkFunctionCall() {
+            // Это будет проверено вручную в index.html
+            console.log('Проверка вызова функции будет выполнена в index.html');
+        }
+    </script>
+</body>
+</html>
